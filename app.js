@@ -1,441 +1,525 @@
-// ====== Utilidades
-const $ = (sel) => document.querySelector(sel);
-const clamp = (n, a, b) => Math.min(Math.max(n, a), b);
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
-// ====== Nodos
 const demoBtn = $('#demoBtn');
 const cssOut = $('#cssOut');
 const htmlOut = $('#htmlOut');
+const toast = $('#toast');
+const storageKey = 'uiverse-button-generator-state';
 
-// Controles
-const ctrls = {
-  text:        $('#text'),
-  fontSize:    $('#fontSize'),
+const controls = {
+  text: $('#text'),
+  fontFamily: $('#fontFamily'),
+  fontSize: $('#fontSize'),
   fontSizeVal: $('#fontSizeVal'),
-  fontWeight:  $('#fontWeight'),
+  fontWeight: $('#fontWeight'),
   letterSpacing: $('#letterSpacing'),
   letterSpacingVal: $('#letterSpacingVal'),
-  uppercase:   $('#uppercase'),
-
-  padY:        $('#padY'),  padYVal: $('#padYVal'),
-  padX:        $('#padX'),  padXVal: $('#padXVal'),
-  radius:      $('#radius'), radiusVal: $('#radiusVal'),
-
-  colorText:   $('#colorText'),
+  uppercase: $('#uppercase'),
+  padY: $('#padY'),
+  padYVal: $('#padYVal'),
+  padX: $('#padX'),
+  padXVal: $('#padXVal'),
+  radius: $('#radius'),
+  radiusVal: $('#radiusVal'),
+  minWidth: $('#minWidth'),
+  minWidthVal: $('#minWidthVal'),
+  fillType: $('#fillType'),
+  colorText: $('#colorText'),
+  solidWrap: $('#solidWrap'),
+  colorBg: $('#colorBg'),
+  gradWrap: $('#gradWrap'),
+  gradAngle: $('#gradAngle'),
+  gradAngleVal: $('#gradAngleVal'),
+  gradC1: $('#gradC1'),
+  gradC2: $('#gradC2'),
+  borderW: $('#borderW'),
+  borderWVal: $('#borderWVal'),
   colorBorder: $('#colorBorder'),
-
-  fillType:    $('#fillType'),
-  solidWrap:   $('#solidWrap'),
-  colorBg:     $('#colorBg'),
-
-  gradWrap:    $('#gradWrap'),
-  gradAngle:   $('#gradAngle'), gradAngleVal: $('#gradAngleVal'),
-  gradC1:      $('#gradC1'),
-  gradC2:      $('#gradC2'),
-
-  borderW:     $('#borderW'), borderWVal: $('#borderWVal'),
-
-  shX:         $('#shX'), shXVal: $('#shXVal'),
-  shY:         $('#shY'), shYVal: $('#shYVal'),
-  shBlur:      $('#shBlur'), shBlurVal: $('#shBlurVal'),
-  shSpread:    $('#shSpread'), shSpreadVal: $('#shSpreadVal'),
-  shColor:     $('#shColor'),
-  shAlpha:     $('#shAlpha'), shAlphaVal: $('#shAlphaVal'),
-
-  hoverBright: $('#hoverBright'), hoverBrightVal: $('#hoverBrightVal'),
-  hoverLift:   $('#hoverLift'),
+  shY: $('#shY'),
+  shYVal: $('#shYVal'),
+  shBlur: $('#shBlur'),
+  shBlurVal: $('#shBlurVal'),
+  shAlpha: $('#shAlpha'),
+  shAlphaVal: $('#shAlphaVal'),
+  shColor: $('#shColor'),
+  hoverBright: $('#hoverBright'),
+  hoverBrightVal: $('#hoverBrightVal'),
+  hoverY: $('#hoverY'),
+  hoverYVal: $('#hoverYVal'),
+  hoverScale: $('#hoverScale'),
+  hoverScaleVal: $('#hoverScaleVal')
 };
 
-const btnCopyCSS = $('#copyCSS');
-const btnCopyHTML = $('#copyHTML');
-const btnRandom = $('#btnRandom');
-const btnReset  = $('#btnReset');
-const btnPreset = $('#btnPreset');
-const dlgPresets = $('#dlgPresets');
-
-// ====== Estado
-const state = {
-  text: 'Haz clic aquí',
-  fontSize: 18,
-  fontWeight: 500,
-  letterSpacing: 0.2,
+const defaultState = {
+  text: 'Cuéntame tu proyecto',
+  fontFamily: 'Inter, system-ui, sans-serif',
+  fontSize: 16,
+  fontWeight: 700,
+  letterSpacing: 0,
   uppercase: false,
-
   padY: 14,
-  padX: 24,
+  padX: 22,
   radius: 999,
-
-  colorText: '#ffffff',
-  colorBorder: '#ffffff',
-
+  minWidth: 0,
   fillType: 'gradient',
-  colorBg: '#6a5acd',
-
-  gradAngle: 45,
-  gradC1: '#ff7a18',
-  gradC2: '#af002d',
-
-  borderW: 2,
-
-  shX: 0, shY: 14, shBlur: 30, shSpread: 0, shColor: '#000000', shAlpha: 0.35,
-
-  hoverBright: 110,
-  hoverLift: true,
+  colorText: '#10131a',
+  colorBg: '#f7bd46',
+  gradAngle: 135,
+  gradC1: '#f7bd46',
+  gradC2: '#20b6ac',
+  borderW: 1,
+  colorBorder: '#10131a',
+  shY: 14,
+  shBlur: 32,
+  shAlpha: 0.24,
+  shColor: '#10131a',
+  hoverBright: 104,
+  hoverY: -2,
+  hoverScale: 1
 };
 
-// ====== Presets
-const PRESETS = {
-  soft: {
-    text: 'Comprar ahora',
-    fontSize: 18, fontWeight: 600, letterSpacing: 0.2, uppercase: false,
-    padY: 14, padX: 22, radius: 16,
-    colorText: '#0c2532', colorBorder: '#ffffff',
-    fillType: 'gradient', gradAngle: 45, gradC1: '#ffffff', gradC2: '#c6f4ff',
-    colorBg: '#eaf6ff',
+const presets = {
+  product: {
+    text: 'Cuéntame tu proyecto',
+    fontFamily: 'Inter, system-ui, sans-serif',
+    fontSize: 16,
+    fontWeight: 800,
+    letterSpacing: 0,
+    uppercase: false,
+    padY: 14,
+    padX: 22,
+    radius: 999,
+    minWidth: 0,
+    fillType: 'gradient',
+    colorText: '#10131a',
+    colorBg: '#f7bd46',
+    gradAngle: 135,
+    gradC1: '#f7bd46',
+    gradC2: '#20b6ac',
     borderW: 1,
-    shX: 0, shY: 10, shBlur: 30, shSpread: 0, shColor: '#000000', shAlpha: 0.25,
-    hoverBright: 105, hoverLift: true
+    colorBorder: '#10131a',
+    shY: 14,
+    shBlur: 32,
+    shAlpha: 0.24,
+    shColor: '#10131a',
+    hoverBright: 104,
+    hoverY: -2,
+    hoverScale: 1
+  },
+  checkout: {
+    text: 'Finalizar compra',
+    fontFamily: "'Plus Jakarta Sans', Inter, sans-serif",
+    fontSize: 15,
+    fontWeight: 800,
+    letterSpacing: 0,
+    uppercase: false,
+    padY: 15,
+    padX: 28,
+    radius: 8,
+    minWidth: 210,
+    fillType: 'solid',
+    colorText: '#ffffff',
+    colorBg: '#10131a',
+    gradAngle: 120,
+    gradC1: '#10131a',
+    gradC2: '#10131a',
+    borderW: 1,
+    colorBorder: '#10131a',
+    shY: 16,
+    shBlur: 28,
+    shAlpha: 0.22,
+    shColor: '#10131a',
+    hoverBright: 112,
+    hoverY: -2,
+    hoverScale: 1
   },
   neon: {
-    text: 'Iniciar',
-    fontSize: 18, fontWeight: 700, letterSpacing: 0.5, uppercase: true,
-    padY: 14, padX: 24, radius: 999,
-    colorText: '#0b1220', colorBorder: '#00ffd5',
-    fillType: 'solid', colorBg: '#00ffd5',
-    gradAngle: 45, gradC1: '#00ffd5', gradC2: '#00ffd5',
+    text: 'Iniciar ahora',
+    fontFamily: 'Inter, system-ui, sans-serif',
+    fontSize: 15,
+    fontWeight: 900,
+    letterSpacing: 0.8,
+    uppercase: true,
+    padY: 13,
+    padX: 24,
+    radius: 999,
+    minWidth: 0,
+    fillType: 'solid',
+    colorText: '#071316',
+    colorBg: '#20f0d0',
+    gradAngle: 90,
+    gradC1: '#20f0d0',
+    gradC2: '#20f0d0',
     borderW: 0,
-    shX: 0, shY: 0, shBlur: 28, shSpread: 0, shColor: '#00ffd5', shAlpha: 0.5,
-    hoverBright: 110, hoverLift: false
-  },
-  pill: {
-    text: 'Descargar',
-    fontSize: 17, fontWeight: 700, letterSpacing: 0.2, uppercase: false,
-    padY: 12, padX: 24, radius: 999,
-    colorText: '#ffffff', colorBorder: '#ffd59e',
-    fillType: 'gradient', gradAngle: 35, gradC1: '#ff7a18', gradC2: '#f9a33f',
-    colorBg: '#f9963f',
-    borderW: 2,
-    shX: 0, shY: 14, shBlur: 24, shSpread: 0, shColor: '#000000', shAlpha: 0.32,
-    hoverBright: 112, hoverLift: true
+    colorBorder: '#20f0d0',
+    shY: 0,
+    shBlur: 38,
+    shAlpha: 0.58,
+    shColor: '#20b6ac',
+    hoverBright: 112,
+    hoverY: 0,
+    hoverScale: 1.04
   },
   ghost: {
-    text: 'Más info',
-    fontSize: 16, fontWeight: 600, letterSpacing: 0.2, uppercase: false,
-    padY: 12, padX: 18, radius: 10,
-    colorText: '#e9f3fa', colorBorder: '#e9f3fa',
-    fillType: 'solid', colorBg: 'transparent',
-    gradAngle: 0, gradC1: '#ffffff', gradC2: '#ffffff',
+    text: 'Ver detalles',
+    fontFamily: 'Inter, system-ui, sans-serif',
+    fontSize: 15,
+    fontWeight: 800,
+    letterSpacing: 0,
+    uppercase: false,
+    padY: 12,
+    padX: 18,
+    radius: 999,
+    minWidth: 0,
+    fillType: 'outline',
+    colorText: '#10131a',
+    colorBg: '#ffffff',
+    gradAngle: 90,
+    gradC1: '#ffffff',
+    gradC2: '#ffffff',
     borderW: 1,
-    shX: 0, shY: 0, shBlur: 0, shSpread: 0, shColor: '#000000', shAlpha: 0.0,
-    hoverBright: 110, hoverLift: false
+    colorBorder: '#10131a',
+    shY: 0,
+    shBlur: 0,
+    shAlpha: 0,
+    shColor: '#10131a',
+    hoverBright: 98,
+    hoverY: -1,
+    hoverScale: 1
   },
-  flat: {
-    text: 'Guardar',
-    fontSize: 16, fontWeight: 700, letterSpacing: 0, uppercase: false,
-    padY: 12, padX: 16, radius: 8,
-    colorText: '#0b1e28', colorBorder: '#0b1e28',
-    fillType: 'solid', colorBg: '#5bd1ff',
-    gradAngle: 0, gradC1: '#5bd1ff', gradC2: '#5bd1ff',
-    borderW: 0,
-    shX: 0, shY: 6, shBlur: 12, shSpread: 0, shColor: '#000000', shAlpha: 0.18,
-    hoverBright: 103, hoverLift: true
-  },
+  editorial: {
+    text: 'Leer caso',
+    fontFamily: 'Georgia, serif',
+    fontSize: 18,
+    fontWeight: 700,
+    letterSpacing: 0.1,
+    uppercase: false,
+    padY: 13,
+    padX: 22,
+    radius: 8,
+    minWidth: 0,
+    fillType: 'gradient',
+    colorText: '#fffaf0',
+    colorBg: '#ef6b5a',
+    gradAngle: 135,
+    gradC1: '#ef6b5a',
+    gradC2: '#10131a',
+    borderW: 1,
+    colorBorder: '#fffaf0',
+    shY: 18,
+    shBlur: 30,
+    shAlpha: 0.28,
+    shColor: '#10131a',
+    hoverBright: 108,
+    hoverY: -3,
+    hoverScale: 1
+  }
 };
 
-// ====== Enlazar controles
-function bindInputs(){
-  const bindRange = (id, key, outId, transform = v => +v) => {
-    const input = ctrls[id], out = ctrls[outId];
+let state = loadState();
+let previewState = 'normal';
+
+function loadState() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    return { ...defaultState, ...stored };
+  } catch {
+    return { ...defaultState };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function bindControls() {
+  const bind = (key, parser = (value) => value) => {
+    const input = controls[key];
     input.addEventListener('input', () => {
-      state[key] = transform(input.value);
-      out.textContent = input.type === 'range' && key !== 'hoverBright'
-        ? input.value
-        : (key === 'hoverBright' ? `${input.value}%` : input.value);
+      if (input.type === 'checkbox') {
+        state[key] = input.checked;
+      } else {
+        state[key] = parser(input.value);
+      }
       render();
     });
   };
 
-  ctrls.text.addEventListener('input', () => { state.text = ctrls.text.value; render(); });
-  ctrls.uppercase.addEventListener('change', () => { state.uppercase = ctrls.uppercase.checked; render(); });
-  ctrls.fontWeight.addEventListener('change', () => { state.fontWeight = +ctrls.fontWeight.value; render(); });
+  bind('text');
+  bind('fontFamily');
+  bind('fontSize', Number);
+  bind('fontWeight', Number);
+  bind('letterSpacing', Number);
+  bind('uppercase');
+  bind('padY', Number);
+  bind('padX', Number);
+  bind('radius', Number);
+  bind('minWidth', Number);
+  bind('fillType');
+  bind('colorText');
+  bind('colorBg');
+  bind('gradAngle', Number);
+  bind('gradC1');
+  bind('gradC2');
+  bind('borderW', Number);
+  bind('colorBorder');
+  bind('shY', Number);
+  bind('shBlur', Number);
+  bind('shAlpha', Number);
+  bind('shColor');
+  bind('hoverBright', Number);
+  bind('hoverY', Number);
+  bind('hoverScale', Number);
 
-  bindRange('fontSize', 'fontSize', 'fontSizeVal', v => +v);
-  bindRange('letterSpacing', 'letterSpacing', 'letterSpacingVal', v => +v);
-  bindRange('padY', 'padY', 'padYVal', v => +v);
-  bindRange('padX', 'padX', 'padXVal', v => +v);
-  bindRange('radius', 'radius', 'radiusVal', v => +v);
-  bindRange('borderW', 'borderW', 'borderWVal', v => +v);
+  $('#copyCSS').addEventListener('click', () => copy(cssOut.textContent, 'CSS copiado'));
+  $('#copyCSSHeader').addEventListener('click', () => copy(cssOut.textContent, 'CSS copiado'));
+  $('#copyHTML').addEventListener('click', () => copy(htmlOut.textContent, 'HTML copiado'));
+  $('#btnRandom').addEventListener('click', randomize);
+  $('[data-random-shortcut]').addEventListener('click', randomize);
+  $('#btnReset').addEventListener('click', resetAll);
+  $('#btnPreset').addEventListener('click', () => $('#dlgPresets').showModal());
 
-  ctrls.colorText.addEventListener('input', () => { state.colorText = ctrls.colorText.value; render(); });
-  ctrls.colorBorder.addEventListener('input', () => { state.colorBorder = ctrls.colorBorder.value; render(); });
+  $('#dlgPresets').addEventListener('click', (event) => {
+    const presetButton = event.target.closest('[data-preset]');
+    const closeButton = event.target.closest('[data-close-dialog]');
 
-  ctrls.fillType.addEventListener('change', () => {
-    state.fillType = ctrls.fillType.value;
-    toggleFillUI();
-    render();
-  });
-  ctrls.colorBg.addEventListener('input', () => { state.colorBg = ctrls.colorBg.value; render(); });
+    if (presetButton) {
+      state = { ...state, ...presets[presetButton.dataset.preset] };
+      $('#dlgPresets').close();
+      render();
+    }
 
-  bindRange('gradAngle', 'gradAngle', 'gradAngleVal', v => +v);
-  ctrls.gradC1.addEventListener('input', () => { state.gradC1 = ctrls.gradC1.value; render(); });
-  ctrls.gradC2.addEventListener('input', () => { state.gradC2 = ctrls.gradC2.value; render(); });
-
-  bindRange('shX', 'shX', 'shXVal', v => +v);
-  bindRange('shY', 'shY', 'shYVal', v => +v);
-  bindRange('shBlur', 'shBlur', 'shBlurVal', v => +v);
-  bindRange('shSpread', 'shSpread', 'shSpreadVal', v => +v);
-  ctrls.shColor.addEventListener('input', () => { state.shColor = ctrls.shColor.value; render(); });
-  ctrls.shAlpha.addEventListener('input', () => {
-    state.shAlpha = +ctrls.shAlpha.value;
-    ctrls.shAlphaVal.textContent = state.shAlpha.toFixed(2);
-    render();
-  });
-
-  bindRange('hoverBright', 'hoverBright', 'hoverBrightVal', v => +v);
-  ctrls.hoverLift.addEventListener('change', () => { state.hoverLift = ctrls.hoverLift.checked; render(); });
-
-  // Acciones
-  btnCopyCSS.addEventListener('click', () => copy(cssOut.textContent));
-  btnCopyHTML.addEventListener('click', () => copy(htmlOut.textContent));
-  btnRandom.addEventListener('click', randomize);
-  btnReset.addEventListener('click', resetAll);
-
-  // Presets dialog
-  btnPreset.addEventListener('click', () => dlgPresets.showModal());
-  dlgPresets.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-preset]');
-    if(btn){
-      applyPreset(btn.dataset.preset);
-      dlgPresets.close();
+    if (closeButton) {
+      $('#dlgPresets').close();
     }
   });
 
-  // Tecla espacio = aleatorio
-  window.addEventListener('keydown', (e)=>{
-    if(e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA'){
-      e.preventDefault();
+  $$('[data-preview-state]').forEach((button) => {
+    button.addEventListener('click', () => {
+      previewState = button.dataset.previewState;
+      $$('[data-preview-state]').forEach((item) => item.classList.toggle('is-active', item === button));
+      render();
+    });
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.code === 'Space' && !['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(event.target.tagName)) {
+      event.preventDefault();
       randomize();
     }
   });
 }
 
-function toggleFillUI(){
+function syncControls() {
+  Object.entries(controls).forEach(([key, input]) => {
+    if (!input || key.endsWith('Val') || key === 'solidWrap' || key === 'gradWrap') return;
+    if (input.type === 'checkbox') {
+      input.checked = Boolean(state[key]);
+    } else {
+      input.value = state[key];
+    }
+  });
+
+  controls.fontSizeVal.textContent = `${state.fontSize}px`;
+  controls.letterSpacingVal.textContent = `${state.letterSpacing}px`;
+  controls.padYVal.textContent = `${state.padY}px`;
+  controls.padXVal.textContent = `${state.padX}px`;
+  controls.radiusVal.textContent = `${state.radius}px`;
+  controls.minWidthVal.textContent = `${state.minWidth}px`;
+  controls.gradAngleVal.textContent = `${state.gradAngle}deg`;
+  controls.borderWVal.textContent = `${state.borderW}px`;
+  controls.shYVal.textContent = `${state.shY}px`;
+  controls.shBlurVal.textContent = `${state.shBlur}px`;
+  controls.shAlphaVal.textContent = state.shAlpha.toFixed(2);
+  controls.hoverBrightVal.textContent = `${state.hoverBright}%`;
+  controls.hoverYVal.textContent = `${state.hoverY}px`;
+  controls.hoverScaleVal.textContent = state.hoverScale.toFixed(2);
+
+  const isGradient = state.fillType === 'gradient';
   const isSolid = state.fillType === 'solid';
-  ctrls.solidWrap.style.display = isSolid ? 'grid' : 'none';
-  ctrls.gradWrap.style.display  = isSolid ? 'none' : 'block';
-  ctrls.colorBorder.parentElement.style.display = (state.fillType === 'solid' && state.colorBg === 'transparent') ? 'none' : 'grid';
+  controls.gradWrap.classList.toggle('is-hidden', !isGradient);
+  controls.solidWrap.classList.toggle('is-hidden', !isSolid);
 }
 
-// ====== Render
-function render(){
-  // 1) Texto
-  const content = state.uppercase ? state.text.toUpperCase() : state.text;
-  demoBtn.textContent = content;
+function getBackground() {
+  if (state.fillType === 'outline') return 'transparent';
+  if (state.fillType === 'solid') return state.colorBg;
+  return `linear-gradient(${state.gradAngle}deg, ${state.gradC1}, ${state.gradC2})`;
+}
 
-  // 2) Background
-  const background = (state.fillType === 'solid')
-    ? (state.colorBg === 'transparent' ? 'transparent' : state.colorBg)
-    : `linear-gradient(${state.gradAngle}deg, ${state.gradC1}, ${state.gradC2})`;
+function getShadow(alpha = state.shAlpha, y = state.shY, blur = state.shBlur) {
+  if (!Number(alpha) || !Number(blur)) return 'none';
+  return `0 ${y}px ${blur}px rgba(${hexToRgb(state.shColor)}, ${alpha})`;
+}
 
-  // 3) Box-shadow rgba
-  const rgba = hexToRgba(state.shColor, state.shAlpha);
+function getTransform(mode = previewState) {
+  if (mode === 'hover') return `translateY(${state.hoverY}px) scale(${state.hoverScale})`;
+  if (mode === 'active') return 'translateY(1px) scale(0.98)';
+  return 'translateY(0) scale(1)';
+}
 
-  // 4) Aplicar estilos directos para la demo
+function render() {
+  syncControls();
+  saveState();
+
+  const text = state.uppercase ? state.text.toUpperCase() : state.text;
+  const background = getBackground();
+  const disabled = previewState === 'disabled';
+
+  demoBtn.textContent = text || 'Botón';
+  demoBtn.disabled = disabled;
+
   Object.assign(demoBtn.style, {
-    padding: `${state.padY}px ${state.padX}px`,
+    fontFamily: state.fontFamily,
     fontSize: `${state.fontSize}px`,
     fontWeight: state.fontWeight,
     letterSpacing: `${state.letterSpacing}px`,
+    textTransform: state.uppercase ? 'uppercase' : 'none',
+    padding: `${state.padY}px ${state.padX}px`,
+    minWidth: state.minWidth ? `${state.minWidth}px` : '0',
+    borderRadius: `${state.radius}px`,
     color: state.colorText,
     background,
     border: `${state.borderW}px solid ${state.colorBorder}`,
-    borderRadius: `${state.radius}px`,
-    boxShadow: `${state.shX}px ${state.shY}px ${state.shBlur}px ${state.shSpread}px ${rgba}`,
-    textTransform: state.uppercase ? 'uppercase' : 'none'
+    boxShadow: previewState === 'hover'
+      ? getShadow(Math.min(state.shAlpha + 0.08, 1), state.shY + Math.abs(state.hoverY), state.shBlur + 8)
+      : getShadow(),
+    filter: previewState === 'hover' ? `brightness(${state.hoverBright / 100})` : 'brightness(1)',
+    transform: getTransform(),
+    opacity: disabled ? '.48' : '1',
+    cursor: disabled ? 'not-allowed' : 'pointer'
   });
 
-  // 5) Reglas CSS exportables
-  const className = '.btn-generated';
-  const css = `${className} {
+  cssOut.textContent = buildCSS(background);
+  htmlOut.textContent = `<button class="btn-generated">${escapeHTML(text || 'Botón')}</button>`;
+}
+
+function buildCSS(background) {
+  const minWidth = state.minWidth ? `\n  min-width: ${state.minWidth}px;` : '';
+  const uppercase = state.uppercase ? '\n  text-transform: uppercase;' : '';
+
+  return `.btn-generated {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;${minWidth}
   padding: ${state.padY}px ${state.padX}px;
-  font-size: ${state.fontSize}px;
-  font-weight: ${state.fontWeight};
-  letter-spacing: ${state.letterSpacing}px;
-  color: ${state.colorText};
-  background: ${background};
   border: ${state.borderW}px solid ${state.colorBorder};
   border-radius: ${state.radius}px;
-  box-shadow: ${state.shX}px ${state.shY}px ${state.shBlur}px ${state.shSpread}px ${rgba};
+  background: ${background};
+  color: ${state.colorText};
+  box-shadow: ${getShadow()};
+  font-family: ${state.fontFamily};
+  font-size: ${state.fontSize}px;
+  font-weight: ${state.fontWeight};
+  letter-spacing: ${state.letterSpacing}px;${uppercase}
+  line-height: 1;
   cursor: pointer;
-  transition: transform .2s ease, filter .2s ease, box-shadow .25s ease;
+  transition: transform .2s ease, filter .2s ease, box-shadow .25s ease, opacity .2s ease;
 }
 
-${className}:hover {
+.btn-generated:hover {
   filter: brightness(${state.hoverBright / 100});
-  ${state.hoverLift ? 'transform: translateY(-2px);' : ''}
+  transform: translateY(${state.hoverY}px) scale(${state.hoverScale});
+  box-shadow: ${getShadow(Math.min(state.shAlpha + 0.08, 1), state.shY + Math.abs(state.hoverY), state.shBlur + 8)};
 }
 
-${className}:active {
-  transform: translateY(0);
-}
-`.trim();
-
-  cssOut.textContent = css;
-  htmlOut.textContent = `<button class="btn-generated">${escapeHTML(content)}</button>`;
+.btn-generated:active {
+  transform: translateY(1px) scale(0.98);
 }
 
-// ====== Helpers
-function hexToRgba(hex, alpha=1){
-  const h = hex.replace('#','');
-  const bigint = parseInt(h.length===3 ? h.split('').map(c=>c+c).join('') : h, 16);
-  const r = (bigint >> 16) & 255;
-  const g = (bigint >> 8) & 255;
-  const b = bigint & 255;
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+.btn-generated:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}`.trim();
 }
-function copy(text){
-  navigator.clipboard.writeText(text).then(()=>{
-    flash('¡Copiado!');
-  }).catch(()=>{ flash('No se pudo copiar'); });
-}
-function flash(msg){
-  const el = document.createElement('div');
-  el.className = 'toast';
-  el.textContent = msg;
-  document.body.appendChild(el);
-  setTimeout(()=>{ el.classList.add('show'); }, 10);
-  setTimeout(()=>{ el.classList.remove('show'); }, 1300);
-  setTimeout(()=>{ el.remove(); }, 1700);
-}
-function randomColor(){
-  const h = Math.floor(Math.random()*360);
-  const s = 60 + Math.random()*30;
-  const l = 50 + Math.random()*10;
-  return hslToHex(h,s,l);
-}
-function hslToHex(h,s,l){
-  s/=100; l/=100;
-  const k = n => (n + h/30) % 12;
-  const a = s * Math.min(l,1-l);
-  const f = n => l - a * Math.max(-1, Math.min(k(n)-3, Math.min(9-k(n),1)));
-  const to = x => Math.round(255*x).toString(16).padStart(2,'0');
-  return `#${to(f(0))}${to(f(8))}${to(f(4))}`;
-}
-function randomize(){
-  state.text = ['Continuar','Descargar','Enviar','Probar','Empezar'][Math.floor(Math.random()*5)];
-  state.fontSize = Math.floor(Math.random()*16)+14;
-  state.fontWeight = [500,600,700][Math.floor(Math.random()*3)];
-  state.letterSpacing = +(Math.random()*0.6).toFixed(1);
-  state.uppercase = Math.random() > .6;
 
-  state.padY = Math.floor(Math.random()*16)+10;
-  state.padX = Math.floor(Math.random()*26)+14;
-  state.radius = [8,10,12,16,20,999][Math.floor(Math.random()*6)];
+function randomize() {
+  const colors = ['#f7bd46', '#20b6ac', '#ef6b5a', '#5b8def', '#10131a', '#fffaf0'];
+  const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
-  state.colorText = Math.random()>.5 ? '#0b1e28' : '#ffffff';
-  state.colorBorder = Math.random()>.5 ? '#ffffff' : randomColor();
+  state = {
+    ...state,
+    text: pick(['Empezar ahora', 'Reservar plaza', 'Guardar cambios', 'Ver proyecto', 'Descargar CSS']),
+    fontFamily: pick([
+      'Inter, system-ui, sans-serif',
+      "'Plus Jakarta Sans', Inter, sans-serif",
+      'Georgia, serif'
+    ]),
+    fontSize: random(14, 22),
+    fontWeight: pick([600, 700, 800, 900]),
+    letterSpacing: Number((Math.random() * 0.8).toFixed(1)),
+    uppercase: Math.random() > 0.62,
+    padY: random(10, 18),
+    padX: random(18, 34),
+    radius: pick([6, 8, 12, 16, 999]),
+    minWidth: pick([0, 140, 180, 220]),
+    fillType: pick(['solid', 'gradient', 'gradient', 'outline']),
+    colorText: pick(['#10131a', '#fffaf0', '#ffffff']),
+    colorBg: pick(colors),
+    gradAngle: random(0, 360),
+    gradC1: pick(colors),
+    gradC2: pick(colors),
+    borderW: pick([0, 1, 1, 2]),
+    colorBorder: pick(['#10131a', '#fffaf0', '#ffffff', '#20b6ac']),
+    shY: random(6, 24),
+    shBlur: random(16, 44),
+    shAlpha: Number((0.14 + Math.random() * 0.24).toFixed(2)),
+    shColor: '#10131a',
+    hoverBright: random(98, 116),
+    hoverY: pick([-4, -3, -2, -1, 0]),
+    hoverScale: Number((1 + Math.random() * 0.05).toFixed(2))
+  };
 
-  state.fillType = Math.random()>.4 ? 'gradient' : 'solid';
-  state.colorBg = randomColor();
-  state.gradAngle = Math.floor(Math.random()*360);
-  state.gradC1 = randomColor();
-  state.gradC2 = randomColor();
-
-  state.borderW = Math.floor(Math.random()*4);
-
-  state.shX = Math.floor(Math.random()*7)-3;
-  state.shY = Math.floor(Math.random()*18)+6;
-  state.shBlur = Math.floor(Math.random()*36)+12;
-  state.shSpread = Math.floor(Math.random()*6)-2;
-  state.shColor = '#000000';
-  state.shAlpha = +(0.2 + Math.random()*0.3).toFixed(2);
-
-  state.hoverBright = Math.floor(Math.random()*30)+100;
-  state.hoverLift = Math.random()>.4;
-
-  // Emparejar UI con estado
-  syncUI();
   render();
+  showToast('Botón aleatorio generado');
 }
-function resetAll(){
-  Object.assign(state, {
-    text: 'Haz clic aquí',
-    fontSize: 18, fontWeight: 500, letterSpacing: 0.2, uppercase: false,
-    padY: 14, padX: 24, radius: 999,
-    colorText: '#ffffff', colorBorder: '#ffffff',
-    fillType: 'gradient', colorBg: '#6a5acd',
-    gradAngle: 45, gradC1: '#ff7a18', gradC2: '#af002d',
-    borderW: 2,
-    shX: 0, shY: 14, shBlur: 30, shSpread: 0, shColor: '#000000', shAlpha: 0.35,
-    hoverBright: 110, hoverLift: true
+
+function resetAll() {
+  state = { ...defaultState };
+  previewState = 'normal';
+  $$('[data-preview-state]').forEach((item) => {
+    item.classList.toggle('is-active', item.dataset.previewState === 'normal');
   });
-  syncUI(); render();
-}
-function applyPreset(name){
-  if(!PRESETS[name]) return;
-  Object.assign(state, PRESETS[name]);
-  syncUI(); render();
-}
-function syncUI(){
-  // Volcar estado en inputs
-  ctrls.text.value = state.text;
-  ctrls.fontSize.value = state.fontSize; ctrls.fontSizeVal.textContent = state.fontSize;
-  ctrls.fontWeight.value = state.fontWeight;
-  ctrls.letterSpacing.value = state.letterSpacing; ctrls.letterSpacingVal.textContent = state.letterSpacing;
-  ctrls.uppercase.checked = state.uppercase;
-
-  ctrls.padY.value = state.padY; ctrls.padYVal.textContent = state.padY;
-  ctrls.padX.value = state.padX; ctrls.padXVal.textContent = state.padX;
-  ctrls.radius.value = state.radius; ctrls.radiusVal.textContent = state.radius;
-
-  ctrls.colorText.value = toHexSafe(state.colorText);
-  ctrls.colorBorder.value = toHexSafe(state.colorBorder);
-  ctrls.fillType.value = state.fillType;
-  ctrls.colorBg.value = toHexSafe(state.colorBg);
-
-  ctrls.gradAngle.value = state.gradAngle; ctrls.gradAngleVal.textContent = state.gradAngle;
-  ctrls.gradC1.value = toHexSafe(state.gradC1);
-  ctrls.gradC2.value = toHexSafe(state.gradC2);
-
-  ctrls.borderW.value = state.borderW; ctrls.borderWVal.textContent = state.borderW;
-
-  ctrls.shX.value = state.shX; ctrls.shXVal.textContent = state.shX;
-  ctrls.shY.value = state.shY; ctrls.shYVal.textContent = state.shY;
-  ctrls.shBlur.value = state.shBlur; ctrls.shBlurVal.textContent = state.shBlur;
-  ctrls.shSpread.value = state.shSpread; ctrls.shSpreadVal.textContent = state.shSpread;
-  ctrls.shColor.value = toHexSafe(state.shColor);
-  ctrls.shAlpha.value = state.shAlpha; ctrls.shAlphaVal.textContent = state.shAlpha.toFixed(2);
-
-  ctrls.hoverBright.value = state.hoverBright; ctrls.hoverBrightVal.textContent = `${state.hoverBright}%`;
-  ctrls.hoverLift.checked = state.hoverLift;
-
-  toggleFillUI();
-}
-function toHexSafe(val){
-  // Permite 'transparent'
-  if(val === 'transparent') return '#000000';
-  return val;
-}
-function escapeHTML(s){
-  return s.replace(/[&<>"']/g, m => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[m]));
+  render();
+  showToast('Valores reiniciados');
 }
 
-// ====== Toaster styles (inline para simplicidad)
-const styleToast = document.createElement('style');
-styleToast.textContent = `
-.toast{
-  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(10px);
-  background: #0b2533; color: #e9f3fa; border: 1px solid rgba(255,255,255,.12);
-  padding: 10px 14px; border-radius: 10px; opacity: 0; transition: .25s; z-index: 10;
-  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+async function copy(text, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(message);
+  } catch {
+    showToast('No se pudo copiar');
+  }
 }
-.toast.show{opacity:1; transform: translateX(-50%) translateY(0)}
-`;
-document.head.appendChild(styleToast);
 
-// ====== Inicio
-bindInputs();
-syncUI();
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1700);
+}
+
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map((char) => char + char).join('') : clean;
+  const value = parseInt(full, 16);
+  return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+function random(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+bindControls();
 render();

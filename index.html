@@ -1,212 +1,333 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>UIverse — Generador de Botones</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UIverse | Button Builder profesional</title>
+  <meta name="description" content="Genera botones CSS personalizados con vista previa, presets, estados interactivos y código listo para copiar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>Generador de <span>Botones</span></h1>
-    <div class="actions">
-      <button id="btnPreset" class="ghost">Presets</button>
-      <button id="btnRandom" class="ghost">Aleatorio (Espacio)</button>
-      <button id="btnReset" class="ghost">Reiniciar</button>
+    <a class="brand" href="https://uiverse.es/" aria-label="Volver a UIverse">
+      <span class="brand-mark">UI</span>
+      <span>
+        <strong>UIverse</strong>
+        <small>Button Builder</small>
+      </span>
+    </a>
+
+    <div class="top-actions" aria-label="Acciones rápidas">
+      <button class="icon-btn" id="btnPreset" type="button" title="Abrir presets">Presets</button>
+      <button class="icon-btn" id="btnRandom" type="button" title="Crear un botón aleatorio">Aleatorio</button>
+      <button class="icon-btn" id="btnReset" type="button" title="Restablecer valores">Reiniciar</button>
+      <button class="primary-btn" id="copyCSSHeader" type="button">Copiar CSS</button>
     </div>
   </header>
 
-  <main class="layout">
-    <!-- Panel de controles -->
-    <section class="panel" aria-label="Controles del botón">
-      <div class="group">
-        <h2>Texto</h2>
-        <label class="row">
-          <span>Contenido</span>
-          <input id="text" type="text" value="Haz clic aquí" />
-        </label>
-        <label class="row">
-          <span>Tamaño de fuente (px)</span>
-          <input id="fontSize" type="range" min="10" max="40" value="18" />
-          <output id="fontSizeVal">18</output>
-        </label>
-        <label class="row">
-          <span>Peso</span>
-          <select id="fontWeight">
-            <option value="400">Regular (400)</option>
-            <option value="500" selected>Medium (500)</option>
-            <option value="600">Semibold (600)</option>
-            <option value="700">Bold (700)</option>
-            <option value="800">ExtraBold (800)</option>
-          </select>
-        </label>
-        <label class="row">
-          <span>Espaciado letras (px)</span>
-          <input id="letterSpacing" type="range" min="0" max="4" step="0.1" value="0.2" />
-          <output id="letterSpacingVal">0.2</output>
-        </label>
-        <label class="row">
-          <span>Mayúsculas</span>
-          <input id="uppercase" type="checkbox" />
-        </label>
+  <section class="intro-hero" aria-labelledby="introTitle">
+    <div class="intro-copy">
+      <p class="eyebrow">Herramienta UI + CSS</p>
+      <h1 id="introTitle">Diseña botones con aspecto profesional y llévalos a código en segundos.</h1>
+      <p>
+        Ajusta texto, color, borde, sombra, tamaño y estados interactivos mientras ves el resultado en contexto.
+        Cuando encaje con tu interfaz, copia el CSS y úsalo directamente en tu proyecto.
+      </p>
+
+      <div class="intro-actions">
+        <a class="primary-btn" href="#builder">Empezar a diseñar</a>
+        <button class="icon-btn intro-random" type="button" data-random-shortcut>Crear variación</button>
+      </div>
+    </div>
+
+    <aside class="intro-panel" aria-label="Flujo de trabajo">
+      <span class="panel-kicker">Flujo rápido</span>
+      <ol>
+        <li>Elige un preset o genera una variante.</li>
+        <li>Ajusta forma, color, sombra y estados.</li>
+        <li>Copia CSS y HTML listos para pegar.</li>
+      </ol>
+      <div class="intro-stats" aria-label="Capacidades del generador">
+        <span>5 presets</span>
+        <span>4 estados</span>
+        <span>CSS limpio</span>
+      </div>
+    </aside>
+  </section>
+
+  <main class="app-shell">
+    <aside class="controls" aria-label="Controles del botón">
+      <div class="controls-head" id="builder">
+        <p class="eyebrow">Constructor</p>
+        <h2>Ajustes del botón</h2>
+        <p>Modifica cada detalle sin perder de vista el resultado final.</p>
       </div>
 
-      <div class="group">
-        <h2>Relleno y radio</h2>
-        <label class="row">
-          <span>Padding Y (px)</span>
-          <input id="padY" type="range" min="4" max="28" value="14" />
-          <output id="padYVal">14</output>
-        </label>
-        <label class="row">
-          <span>Padding X (px)</span>
-          <input id="padX" type="range" min="8" max="40" value="24" />
-          <output id="padXVal">24</output>
-        </label>
-        <label class="row">
-          <span>Radio (px)</span>
-          <input id="radius" type="range" min="0" max="40" value="999" />
-          <output id="radiusVal">999</output>
-        </label>
-      </div>
+      <section class="control-section">
+        <div class="section-title">
+          <span>01</span>
+          <h2>Contenido</h2>
+        </div>
 
-      <div class="group">
-        <h2>Colores</h2>
-        <div class="row row--split">
-          <label>
-            <span>Texto</span>
-            <input id="colorText" type="color" value="#ffffff" />
+        <label class="field field-full">
+          <span>Texto del botón</span>
+          <input id="text" type="text" value="Cuéntame tu proyecto" autocomplete="off">
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Familia</span>
+            <select id="fontFamily">
+              <option value="Inter, system-ui, sans-serif">Inter</option>
+              <option value="'Plus Jakarta Sans', Inter, sans-serif">Plus Jakarta</option>
+              <option value="Georgia, serif">Serif editorial</option>
+              <option value="'Courier New', monospace">Mono</option>
+            </select>
           </label>
-          <label>
-            <span>Borde</span>
-            <input id="colorBorder" type="color" value="#ffffff" />
-          </label>
-          <label>
-            <span>Tipo fondo</span>
-            <select id="fillType">
-              <option value="solid">Sólido</option>
-              <option value="gradient" selected>Degradado</option>
+
+          <label class="field">
+            <span>Peso</span>
+            <select id="fontWeight">
+              <option value="400">Regular</option>
+              <option value="500">Medium</option>
+              <option value="600">Semibold</option>
+              <option value="700" selected>Bold</option>
+              <option value="800">ExtraBold</option>
+              <option value="900">Black</option>
             </select>
           </label>
         </div>
 
-        <div id="solidWrap" class="row">
-          <span>Color fondo</span>
-          <input id="colorBg" type="color" value="#6a5acd" />
+        <label class="range-field">
+          <span>Tamaño <output id="fontSizeVal">16px</output></span>
+          <input id="fontSize" type="range" min="11" max="34" value="16">
+        </label>
+
+        <label class="range-field">
+          <span>Espaciado <output id="letterSpacingVal">0px</output></span>
+          <input id="letterSpacing" type="range" min="0" max="3" step="0.1" value="0">
+        </label>
+
+        <label class="toggle-field">
+          <span>Texto en mayúsculas</span>
+          <input id="uppercase" type="checkbox">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <div class="section-title">
+          <span>02</span>
+          <h2>Caja</h2>
+        </div>
+
+        <div class="field-grid">
+          <label class="range-field">
+            <span>Padding Y <output id="padYVal">14px</output></span>
+            <input id="padY" type="range" min="6" max="34" value="14">
+          </label>
+
+          <label class="range-field">
+            <span>Padding X <output id="padXVal">22px</output></span>
+            <input id="padX" type="range" min="10" max="64" value="22">
+          </label>
+        </div>
+
+        <label class="range-field">
+          <span>Radio <output id="radiusVal">999px</output></span>
+          <input id="radius" type="range" min="0" max="999" value="999">
+        </label>
+
+        <label class="range-field">
+          <span>Ancho mínimo <output id="minWidthVal">0px</output></span>
+          <input id="minWidth" type="range" min="0" max="320" value="0">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <div class="section-title">
+          <span>03</span>
+          <h2>Color</h2>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Fondo</span>
+            <select id="fillType">
+              <option value="solid">Sólido</option>
+              <option value="gradient" selected>Degradado</option>
+              <option value="outline">Outline</option>
+            </select>
+          </label>
+
+          <label class="field color-field">
+            <span>Texto</span>
+            <input id="colorText" type="color" value="#10131a">
+          </label>
+        </div>
+
+        <div id="solidWrap" class="field-grid is-hidden">
+          <label class="field color-field">
+            <span>Color fondo</span>
+            <input id="colorBg" type="color" value="#f7bd46">
+          </label>
         </div>
 
         <div id="gradWrap">
-          <label class="row">
-            <span>Ángulo (°)</span>
-            <input id="gradAngle" type="range" min="0" max="360" value="45" />
-            <output id="gradAngleVal">45</output>
+          <label class="range-field">
+            <span>Ángulo <output id="gradAngleVal">135deg</output></span>
+            <input id="gradAngle" type="range" min="0" max="360" value="135">
           </label>
-          <div class="row row--split">
-            <label>
+
+          <div class="field-grid">
+            <label class="field color-field">
               <span>Color 1</span>
-              <input id="gradC1" type="color" value="#ff7a18" />
+              <input id="gradC1" type="color" value="#f7bd46">
             </label>
-            <label>
+            <label class="field color-field">
               <span>Color 2</span>
-              <input id="gradC2" type="color" value="#af002d" />
+              <input id="gradC2" type="color" value="#20b6ac">
             </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-title">
+          <span>04</span>
+          <h2>Borde y sombra</h2>
+        </div>
+
+        <div class="field-grid">
+          <label class="range-field">
+            <span>Borde <output id="borderWVal">1px</output></span>
+            <input id="borderW" type="range" min="0" max="8" value="1">
+          </label>
+
+          <label class="field color-field">
+            <span>Color borde</span>
+            <input id="colorBorder" type="color" value="#10131a">
+          </label>
+        </div>
+
+        <label class="range-field">
+          <span>Sombra Y <output id="shYVal">14px</output></span>
+          <input id="shY" type="range" min="-20" max="40" value="14">
+        </label>
+
+        <div class="field-grid">
+          <label class="range-field">
+            <span>Blur <output id="shBlurVal">32px</output></span>
+            <input id="shBlur" type="range" min="0" max="70" value="32">
+          </label>
+
+          <label class="range-field">
+            <span>Opacidad <output id="shAlphaVal">0.24</output></span>
+            <input id="shAlpha" type="range" min="0" max="1" step="0.05" value="0.24">
+          </label>
+        </div>
+
+        <label class="field color-field">
+          <span>Color sombra</span>
+          <input id="shColor" type="color" value="#10131a">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <div class="section-title">
+          <span>05</span>
+          <h2>Interacción</h2>
+        </div>
+
+        <div class="field-grid">
+          <label class="range-field">
+            <span>Hover brillo <output id="hoverBrightVal">104%</output></span>
+            <input id="hoverBright" type="range" min="80" max="140" value="104">
+          </label>
+
+          <label class="range-field">
+            <span>Hover Y <output id="hoverYVal">-2px</output></span>
+            <input id="hoverY" type="range" min="-10" max="10" value="-2">
+          </label>
+        </div>
+
+        <label class="range-field">
+          <span>Escala hover <output id="hoverScaleVal">1.00</output></span>
+          <input id="hoverScale" type="range" min="0.92" max="1.12" step="0.01" value="1">
+        </label>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-label="Vista previa y código">
+      <div class="preview-panel">
+        <div class="preview-header">
+          <div>
+            <p class="eyebrow">Vista previa</p>
+            <p class="preview-note">Prueba estados antes de copiarlo para evitar sorpresas en produccion.</p>
+            <h2>Comprueba el botón en contexto</h2>
+          </div>
+          <div class="state-switch" aria-label="Estado de la vista previa">
+            <button class="is-active" type="button" data-preview-state="normal">Normal</button>
+            <button type="button" data-preview-state="hover">Hover</button>
+            <button type="button" data-preview-state="active">Active</button>
+            <button type="button" data-preview-state="disabled">Disabled</button>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="stage">
+          <div class="mock-surface">
+            <span>CTA principal</span>
+            <button id="demoBtn" class="btn-generated">Cuéntame tu proyecto</button>
+            <p>Úsalo en landings, formularios, modales o dashboards.</p>
           </div>
         </div>
       </div>
 
-      <div class="group">
-        <h2>Borde</h2>
-        <label class="row">
-          <span>Ancho (px)</span>
-          <input id="borderW" type="range" min="0" max="8" value="2" />
-          <output id="borderWVal">2</output>
-        </label>
-      </div>
+      <div class="output-grid">
+        <section class="code-panel">
+          <div class="code-head">
+            <div>
+              <h2>CSS generado</h2>
+              <p>Incluye hover, active y disabled.</p>
+            </div>
+            <button id="copyCSS" class="small-btn" type="button">Copiar</button>
+          </div>
+          <pre id="cssOut" class="codeblock" aria-label="CSS generado"></pre>
+        </section>
 
-      <div class="group">
-        <h2>Sombra</h2>
-        <label class="row">
-          <span>Offset X (px)</span>
-          <input id="shX" type="range" min="-30" max="30" value="0" />
-          <output id="shXVal">0</output>
-        </label>
-        <label class="row">
-          <span>Offset Y (px)</span>
-          <input id="shY" type="range" min="-30" max="30" value="14" />
-          <output id="shYVal">14</output>
-        </label>
-        <label class="row">
-          <span>Blur (px)</span>
-          <input id="shBlur" type="range" min="0" max="60" value="30" />
-          <output id="shBlurVal">30</output>
-        </label>
-        <label class="row">
-          <span>Spread (px)</span>
-          <input id="shSpread" type="range" min="-10" max="30" value="0" />
-          <output id="shSpreadVal">0</output>
-        </label>
-        <label class="row">
-          <span>Color</span>
-          <input id="shColor" type="color" value="#000000" />
-        </label>
-        <label class="row">
-          <span>Opacidad</span>
-          <input id="shAlpha" type="range" min="0" max="1" step="0.05" value="0.35" />
-          <output id="shAlphaVal">0.35</output>
-        </label>
-      </div>
-
-      <div class="group">
-        <h2>Estado hover</h2>
-        <label class="row">
-          <span>Brillo (%)</span>
-          <input id="hoverBright" type="range" min="80" max="140" value="110" />
-          <output id="hoverBrightVal">110%</output>
-        </label>
-        <label class="row">
-          <span>Elevar sombra</span>
-          <input id="hoverLift" type="checkbox" checked />
-        </label>
-      </div>
-    </section>
-
-    <!-- Vista previa -->
-    <section class="preview" aria-label="Vista previa">
-      <div class="previewStage" id="stage">
-        <button id="demoBtn" class="btn">Haz clic aquí</button>
-      </div>
-
-      <!-- Código generado -->
-      <div class="code">
-        <div class="code-actions">
-          <button id="copyCSS" class="primary">Copiar CSS</button>
-          <button id="copyHTML" class="ghost">Copiar HTML</button>
-        </div>
-        <pre id="cssOut" class="codeblock" aria-label="CSS generado"></pre>
-        <pre id="htmlOut" class="codeblock" aria-label="HTML del botón"></pre>
-        <p class="hint">Pega el CSS en tu hoja de estilos y el HTML donde quieras usar el botón.</p>
+        <section class="code-panel">
+          <div class="code-head">
+            <div>
+              <h2>HTML</h2>
+              <p>Marcado minimo para usar la clase.</p>
+            </div>
+            <button id="copyHTML" class="small-btn" type="button">Copiar</button>
+          </div>
+          <pre id="htmlOut" class="codeblock" aria-label="HTML generado"></pre>
+        </section>
       </div>
     </section>
   </main>
 
-  <!-- Modal de presets -->
   <dialog id="dlgPresets">
     <form method="dialog" class="preset-grid">
-      <button data-preset="soft">Suave glass</button>
-      <button data-preset="neon">Neón</button>
-      <button data-preset="pill">Píldora cálida</button>
-      <button data-preset="ghost">Ghost</button>
-      <button data-preset="flat">Flat</button>
-      <button>Cancelar</button>
+      <button type="button" data-preset="product">Producto</button>
+      <button type="button" data-preset="checkout">Checkout</button>
+      <button type="button" data-preset="neon">Neón</button>
+      <button type="button" data-preset="ghost">Ghost</button>
+      <button type="button" data-preset="editorial">Editorial</button>
+      <button type="button" data-close-dialog>Cancelar</button>
     </form>
   </dialog>
 
-  <footer class="foot">
-    <div class="wrap">
-      Hecho por Francisco Sánchez — UI/Frontend
-    </div>
+  <footer class="footer">
+    <span>Hecho por Francisco Sánchez</span>
+    <a href="https://uiverse.es/">Volver al portfolio</a>
   </footer>
 
+  <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js" defer></script>
 </body>
 </html>
